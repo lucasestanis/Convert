@@ -46,6 +46,7 @@ function convertCurrency(amount, price, symbol) {
         //Calcula o total.
         let total = amount * price
 
+    
         //Formatar o valor total.
         total = formatCurrencyBRL(total).replace("R$","")
 
