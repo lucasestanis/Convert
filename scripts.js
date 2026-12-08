@@ -8,6 +8,7 @@ const amount = document.getElementById("amount")
 const currency = document.getElementById("currency")
 const footer = document.querySelector("main footer")
 const description = document.getElementById("description")
+const result = document.getElementById("result")
 
 
 //Sempre que tiver evento de INPUT a ARROW FUNCTION acontece. Recebendo somente números.
@@ -40,7 +41,17 @@ form.onsubmit = (event) => {
 function convertCurrency(amount, price, symbol) {
     try {
         // Exibindo a cotação da moeda selecionada.
-        description.textContent = `${symbol} 1 = ${formatCurrencyBRL(price)}` 
+        description.textContent = `${symbol} 1 = ${formatCurrencyBRL(price)}`
+
+        //Calcula o total.
+        let total = amount * price
+
+        //Formatar o valor total.
+        total = formatCurrencyBRL(total).replace("R$","")
+
+        //Exibir o resultado total.
+        result.textContent = `${total} Reais`
+
         //Aplica a classe que exibe o footer com resultado.
         footer.classList.add("show-result")
     } catch (error) {
@@ -52,7 +63,8 @@ function convertCurrency(amount, price, symbol) {
 }
 
 //Formata a moeda em Real Brasileiro
-function formatCurrencyBRL(value){
+function formatCurrencyBRL(value) {
+    // Converte para número para utilizar o tolocalestring para formatar no padrão BRL
     return Number(value).toLocaleString("pt-BR", {
         style: "currency",
         currency: "BRL",
